@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
 :root {
+  --bg: #050706;
+  --surface: #0c110e;
+  --surface-alt: #141d18;
+  --fg: #f4f7f5;
+  --muted: #a3b3aa;
+  --border: #24312a;
+  --brand-accent: #39ff14;
+  --brand-accent-fg: #041102;
+  --brand-accent-text: #39ff14;
+  --font-sans-stack: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
   color-scheme: light;
 }
 
@@ -10,8 +27,14 @@ body {
 }
 
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans-stack);
   overflow-x: clip;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--brand-accent-text);
+  outline-offset: 2px;
 }

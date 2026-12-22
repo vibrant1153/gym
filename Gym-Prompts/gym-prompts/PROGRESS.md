@@ -21,7 +21,21 @@ Record evidence and approvals below each entry.
   - **Notes / outstanding items**:
     - Security reminder: rotate the `SUPABASE_SERVICE_ROLE_KEY` (`sb_secret_...`) shared in chat via Supabase Dashboard before Brick 03/04 or production handover, and update `.env.local` locally.
     - Bundled Playwright Chromium download encountered a transient TLS error (`ERR_SSL_DECRYPTION_FAILED_OR_BAD_RECORD_MAC`), so `playwright.config.ts` falls back to system Chrome (`C:\Program Files\Google\Chrome\Application\chrome.exe`) when bundled Chromium is absent.
-- [ ] 02 Branding, themes and Ethiopian localization
+- [x] 02 Branding, themes and Ethiopian localization
+  - **Status**: Approved (`PASS 02` — verified via user screenshot on 2026-12-22)
+  - **Changed / added files**: `package.json`, `package-lock.json`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/shell/LocalizationShell.tsx`, `src/lib/branding/tokens.ts`, `src/lib/ethiopia/calendar.ts`, `src/lib/ethiopia/clock.ts`, `src/lib/ethiopia/format.ts`, `src/lib/i18n/dictionaries.ts`, `src/lib/i18n/types.ts`, `src/lib/preferences.ts`, `tests/e2e/shell.spec.ts`, `tests/unit/branding-i18n.test.ts`, `tests/unit/ethiopia.test.ts`, `Gym-Prompts/gym-prompts/PROGRESS.md`
+  - **Migrations**: None (schema begins in Brick 03)
+  - **Environment key names**: No new environment keys added in Brick 02
+  - **Test evidence**:
+    - `npm run env:check`: passed (`0` secrets printed).
+    - `npm run typecheck`: passed (`0` errors).
+    - `npm run lint`: passed (`0` warnings/errors).
+    - `npm run test`: `14 passed` across 3 files (`env.test.ts`, `ethiopia.test.ts` incl. 1950–2050 ICU cross-check + Pagume 6 leap dates + `2024-09-11 = Meskerem 1, 2017` + `07:00 = 1:00 Morning` + `00:00` midnight, and `branding-i18n.test.ts`).
+    - `npm run build`: passed cleanly (`@fontsource/plus-jakarta-sans` + `@fontsource/noto-sans-ethiopic` bundled locally).
+    - `npm run test:e2e`: `9 passed, 1 skipped` (mobile drawer test skipped on desktop project only, passed on mobile `390x844`; independent language/theme/calendar/clock switching and persistence across reload verified).
+  - **Notes / outstanding items**:
+    - Amharic (`am`) and Afaan Oromoo (`om`) translations are marked `needs_native_review` in `src/lib/i18n/dictionaries.ts` and flagged by a visible banner in the UI for native speaker review prior to client launch.
+    - Git checkpoint commit pending `PASS 02`.
 - [ ] 03 Database and branch boundaries
 - [ ] 04 Phone login and owner handover
 - [ ] 05 Owner settings and branches

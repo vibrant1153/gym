@@ -1,0 +1,151 @@
+export type Locale = "en" | "am" | "om";
+
+export type TranslationReviewStatus = "verified_source" | "needs_native_review";
+
+export interface TranslationDictionary {
+  meta: {
+    locale: Locale;
+    nativeName: string;
+    shortLabel: string;
+    reviewStatus: TranslationReviewStatus;
+    reviewNotice: string;
+  };
+  nav: {
+    skipToMain: string;
+    brandTitle: string;
+    brandSubtitle: string;
+    overview: string;
+    dateAndClock: string;
+    themeLab: string;
+    systemHealth: string;
+    openMenu: string;
+    closeMenu: string;
+    navigationLabel: string;
+  };
+  controls: {
+    languageLabel: string;
+    themeLabel: string;
+    darkMode: string;
+    lightMode: string;
+    calendarLabel: string;
+    gregorianCalendar: string;
+    ethiopianCalendar: string;
+    clockLabel: string;
+    internationalClock: string;
+    ethiopianClock: string;
+    savedNotice: string;
+  };
+  hero: {
+    badge: string;
+    title: string;
+    description: string;
+    currentAddisLabel: string;
+    canonicalDateLabel: string;
+    activeModeLabel: string;
+  };
+  converter: {
+    heading: string;
+    subheading: string;
+    canonicalInputLabel: string;
+    gregorianOutputLabel: string;
+    ethiopianOutputLabel: string;
+    ethiopianRoundTripHeading: string;
+    ethYearLabel: string;
+    ethMonthLabel: string;
+    ethDayLabel: string;
+    roundTripResultLabel: string;
+    leapYearBadge: string;
+    standardYearBadge: string;
+    invalidDateError: string;
+    presetsHeading: string;
+    presetMeskerem2017: string;
+    presetPagume2015: string;
+    presetPagume2019: string;
+    presetToday: string;
+    clockHeading: string;
+    timeInputLabel: string;
+    internationalOutputLabel: string;
+    ethiopianClockOutputLabel: string;
+    dayPeriodLabel: string;
+    presetMorning7: string;
+    presetNoon12: string;
+    presetEvening19: string;
+    presetMidnight00: string;
+  };
+  dayPeriods: {
+    morning: string;
+    afternoon: string;
+    evening: string;
+    night: string;
+    midnightNote: string;
+    noonNote: string;
+  };
+  months: {
+    gregorian: readonly [
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+    ];
+    ethiopian: readonly [
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+      string,
+    ];
+  };
+  themeLab: {
+    heading: string;
+    subheading: string;
+    accentLabel: string;
+    customHexLabel: string;
+    applyHex: string;
+    resetDefault: string;
+    invalidHexError: string;
+    contrastHeading: string;
+    bodyContrastLabel: string;
+    buttonContrastLabel: string;
+    linkContrastLabel: string;
+    passBadge: string;
+    sampleButton: string;
+    sampleLinkText: string;
+    presets: {
+      neonGreen: string;
+      electricLime: string;
+      amberGold: string;
+      iceCyan: string;
+      crimsonPulse: string;
+    };
+  };
+  system: {
+    heading: string;
+    subheading: string;
+    configuredBadge: string;
+    actionNeededBadge: string;
+    publicReadyText: string;
+    missingText: string;
+    serviceRoleConfigured: string;
+    serviceRolePending: string;
+    healthLinkLabel: string;
+    portsLabel: string;
+    footerLeft: string;
+    footerRight: string;
+  };
+}
