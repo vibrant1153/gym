@@ -1,8 +1,17 @@
-# Supabase Setup Notes
+# Supabase Migrations & Verification
 
-This installation uses **online (hosted) Supabase** during development and production.
+This installation uses **online (hosted) Supabase** as its primary database (with full compatibility for local Supabase CLI migrations).
 
-- Versioned SQL migrations, RLS policies, and isolated test fixtures will be added starting in **Brick 03** (`supabase/migrations/`).
-- No database tables or gym domain entities exist in **Brick 01**.
+- **Brick 03 forward migration**: `supabase/migrations/202612220001_brick03_core_boundaries.sql`
+- **Reversible rollback**: `supabase/migrations/rollback/202612220001_brick03_core_boundaries.down.sql`
+- **Architecture & ER Diagram**: See [`docs/DATABASE_ARCHITECTURE.md`](../docs/DATABASE_ARCHITECTURE.md)
+
+## Apply & Verify Brick 03 (Online Supabase)
+
+1. Open Supabase Dashboard → **SQL Editor → New query** and run `supabase/migrations/202612220001_brick03_core_boundaries.sql`.
+2. Run the automated direct-API RLS verification suite:
+   ```powershell
+   npm run db:verify-rls
+   ```
 - Never commit database passwords, `SUPABASE_SERVICE_ROLE_KEY`, or `.env.local` to Git.
-- Keep separate Supabase projects per gym owner installation—never share a project or copy live customer data between installations.
+- Never share a Supabase project or copy live customer data across installations.

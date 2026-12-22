@@ -36,7 +36,22 @@ Record evidence and approvals below each entry.
   - **Notes / outstanding items**:
     - Amharic (`am`) and Afaan Oromoo (`om`) translations are marked `needs_native_review` in `src/lib/i18n/dictionaries.ts` and flagged by a visible banner in the UI for native speaker review prior to client launch.
     - Git checkpoint commit pending `PASS 02`.
-- [ ] 03 Database and branch boundaries
+- [x] 03 Database and branch boundaries
+  - **Status**: Approved (`PASS 03` — migration applied in online Supabase and live RLS verification passed on 2026-12-22)
+  - **Changed / added files**: `docs/DATABASE_ARCHITECTURE.md`, `package.json`, `scripts/verify-rls.mjs`, `src/lib/db/fixtures.ts`, `src/lib/db/types.ts`, `src/lib/supabase/admin.ts`, `supabase/README.md`, `supabase/migrations/202612220001_brick03_core_boundaries.sql`, `supabase/migrations/rollback/202612220001_brick03_core_boundaries.down.sql`, `tests/unit/db-boundaries.test.ts`, `Gym-Prompts/gym-prompts/PROGRESS.md`
+  - **Migrations**:
+    - `supabase/migrations/202612220001_brick03_core_boundaries.sql` (applied to online Supabase)
+    - `supabase/migrations/rollback/202612220001_brick03_core_boundaries.down.sql` (reversible rollback)
+  - **Environment key names**: Uses `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (already configured in `.env.local`)
+  - **Test evidence**:
+    - `npm run typecheck`: passed (`0` errors).
+    - `npm run lint`: passed (`0` warnings/errors).
+    - `npm run test`: `19 passed` across 4 files (`env.test.ts`, `ethiopia.test.ts`, `branding-i18n.test.ts`, `db-boundaries.test.ts`).
+    - `npm run build`: passed cleanly.
+    - `npm run test:e2e`: `9 passed, 1 skipped` (regression checks across desktop and mobile).
+    - `npm run db:verify-rls` (live online Supabase run `cauzt`): passed (`[1/5]`–`[5/5]`), confirming anonymous access denied on all 5 tables, Customer A isolated from reading/mutating Customer B and blocked from self-promoting to admin, Admin consolidated & branch-scoped reads working, and all synthetic fixtures cleaned up.
+  - **Notes / outstanding items**:
+    - Security reminder from Brick 01 still stands: rotate `SUPABASE_SERVICE_ROLE_KEY` before Brick 04/production handover.
 - [ ] 04 Phone login and owner handover
 - [ ] 05 Owner settings and branches
 - [ ] 06 Public pages and content editor

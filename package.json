@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "node scripts/run-e2e.mjs",
-    "env:check": "node scripts/check-env.mjs"
+    "env:check": "node scripts/check-env.mjs",
+    "db:verify-rls": "node scripts/verify-rls.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-ethiopic": "5.3.1",
