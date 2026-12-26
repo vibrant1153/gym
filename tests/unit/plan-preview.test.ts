@@ -1,0 +1,26 @@
+import {it,expect,vi,afterEach} from "vitest";
+import {renderToStaticMarkup} from "react-dom/server";
+import Pricing from "../../src/app/plans/page";
+import {plans} from "../../src/lib/plan-store";
+vi.mock("next/headers",()=>({cookies:()=>({get:()=>undefined})}));
+vi.mock("@/components/auth/AuthHeader",()=>({AuthHeader:()=>null}));
+vi.mock("@/lib/gym-store",()=>({publicGym:()=>null}));
+vi.mock("@/lib/plan-store",()=>({plans:vi.fn()}));
+afterEach(()=>vi.unstubAllEnvs());
+ it("shows sample prices only in empty local previews",async()=>{
+  vi.mocked(plans).mockResolvedValue({items:[],branches:[]});
+  vi.stubEnv("NODE_ENV","production");
+  expect(renderToStaticMarkup(await Pricing({}))).not.toContain("1,800 ETB");
+  vi.stubEnv("NODE_ENV","development");
+  const html=renderToStaticMarkup(await Pricing({}));
+  expect(html).toContain("1,800 ETB");
+  expect(html).toContain("4,800 ETB");
+  expect(html).toContain("8,500 ETB");
+  expect(html).toContain("15,000 ETB");
+  expect(html).not.toContain("1,800.00");
+  expect(html).toContain("Choose 3 Months");
+  expect(html).toContain('/plans?pay=1');
+  expect(html).not.toContain("Pay now");
+  vi.mocked(plans).mockRejectedValue(new Error("offline"));
+  expect(renderToStaticMarkup(await Pricing({}))).not.toContain("1,800 ETB");
+ });

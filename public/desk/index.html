@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Offline reception</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:820px;padding:24px 16px;background:#080d0b;color:white;font:16px/1.45 system-ui}a{color:#63ff48}section,details{padding:18px;border:1px solid #314039;background:#111a16;border-radius:14px;margin:16px 0}button,input{padding:12px;font:inherit;border-radius:8px;background:#202d26;border:1px solid #43534a;color:white;margin:4px 0;max-width:100%}button{cursor:pointer;font-weight:bold}button:disabled{opacity:.5}.yes{background:#50fa28;color:black}small,p{color:#c4d0ca}video{width:100%;max-height:330px}img{display:block;width:180px;border-radius:12px}strong{color:#ffcd70}form{display:flex;gap:8px;flex-wrap:wrap}input{flex:1;min-width:145px}summary{cursor:pointer}h1{line-height:1.1}nav{display:flex;justify-content:space-between;align-items:center}#message{white-space:pre-line}</style></head>
+<body><nav><a href="/admin" id="back">← Admin</a><button id="clear"></button></nav>
+<h1 id="title"></h1><p id="warning"></p><section><b id="status"></b><p id="time"></p><button id="setup" class="yes"></button> <button id="sync"></button><p id="queue"></p><strong role="alert" id="message"></strong></section>
+<section id="scanner" hidden><form id="scan"><input type="password" autocomplete="off" required maxlength="80" id="code"><button id="check"></button></form><button id="camera"></button><video playsinline muted hidden></video>
+<div id="result" hidden><img alt="" id="photo"><h2 id="person"></h2><p id="days"></p><button class="yes" id="confirm"></button> <button id="deny"></button></div></section>
+<details hidden id="review"><summary id="reviewLabel"></summary><div id="issues"></div><button id="ack"></button></details>
+<script src="reader.js"></script><script src="desk.js"></script></body></html>

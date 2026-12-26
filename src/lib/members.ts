@@ -1,0 +1,20 @@
+import {z} from "zod";
+import {tryNormalizeEthiopianMobile,validatePasswordStrength} from "./auth/phone";
+import {parseCanonicalDate,getAddisCanonicalDate} from "./ethiopia/calendar";
+export type Member={id:string;member_code:string;full_name:string;phone_e164:string;status:"pending"|"approved"|"rejected"|"active"|"suspended";joined_addis_date:string;identity_user_id:string|null};
+export type Details={branch:string;plan:string;planId:string;branchId:string;gender:string;birth:string;address:string;emergency:string;photo:string};
+export const password=z.string().max(128).refine(v=>validatePasswordStrength(v).ok);
+export const registration=z.object({
+ name:z.string().trim().min(2).max(100),
+ phone:z.string().max(30).transform(v=>{const r=tryNormalizeEthiopianMobile(v);return r.ok?r.e164:""}).pipe(z.string().min(1)),
+ branch:z.string().uuid(),plan:z.string().uuid(),
+ gender:z.string().trim().max(40),address:z.string().trim().max(200),emergency:z.string().trim().max(100),
+ birth:z.string().refine(v=>{if(!v)return true;try{return !!parseCanonicalDate(v)&&v<=getAddisCanonicalDate()}catch{return false}})
+});
+export const canLink=(m:Member)=>m.status==="approved"&&!m.identity_user_id;
+export const statusIndex={pending:18,approved:19,rejected:20,active:40,suspended:41};
+export const words={
+en:["Members","Join now","Add member","Full name","Mobile number","Branch","Plan","Photo","Take photo","Upload photo","Optional details","Gender","Birth date (Gregorian)","Address","Emergency contact","Password · 10+ characters with letters and numbers","Submit application","Save member","Pending review","Approved · Unpaid","Rejected","Approve","Reject","Back","Search name, phone or ID","No members found","I checked the member’s photo and ID in person","Create login","Days left","Last payment","Next due date","Attendance","Payment history","No records yet","Application received. Sign in to check its status.","Sign in","Check your details and photo (PNG, JPEG or WebP up to 4 MB).","That number may already be registered. Contact reception.","Registration needs an active branch and published plan.","Please try again.","Active","Suspended","All","Joined","View","No linked membership. Visit reception with your ID.","Preview only · Registration is disabled","Show pending","Check the password requirements.","Saved","Choose a photo first","Camera unavailable. Upload a photo instead."],
+am:["አባላት","አሁን ይመዝገቡ","አባል ጨምር","ሙሉ ስም","ስልክ","ቅርንጫፍ","ዕቅድ","ፎቶ","ፎቶ አንሳ","ፎቶ ስቀል","አማራጭ መረጃ","ጾታ","የትውልድ ቀን (እ.ኤ.አ.)","አድራሻ","የአደጋ ጊዜ ተጠሪ","የይለፍ ቃል · 10 ወይም በላይ ፊደላትና ቁጥሮች","ላክ","አስቀምጥ","በመጠባበቅ ላይ","ጸድቋል · አልተከፈለም","ውድቅ","አጽድቅ","ውድቅ አድርግ","ተመለስ","ስም፣ ስልክ ወይም መለያ","አባል የለም","ፎቶና መታወቂያ በአካል አረጋግጫለሁ","መለያ ፍጠር","ቀሪ ቀናት","የመጨረሻ ክፍያ","ቀጣይ ክፍያ","መገኘት","የክፍያ ታሪክ","መረጃ የለም","ጥያቄዎ ደርሷል። ሁኔታውን ለማየት ይግቡ።","ግባ","መረጃና ፎቶ ያረጋግጡ (4 MB)","ስልኩ ተመዝግቦ ሊሆን ይችላል። ቢሮ ያነጋግሩ።","ንቁ ቅርንጫፍና ዕቅድ ያስፈልጋል","ደግመው ይሞክሩ","ንቁ","ታግዷል","ሁሉም","የምዝገባ ቀን","እይ","መታወቂያ ይዘው ቢሮ ይሂዱ","የሙከራ እይታ · ምዝገባ ዝግ ነው","ተጠባባቂዎች","የይለፍ ቃል ያረጋግጡ","ተቀምጧል","ፎቶ ይምረጡ","ፎቶ ይስቀሉ"],
+om:["Miseensota","Amma galmaa’i","Miseensa dabali","Maqaa guutuu","Bilbila","Damee","Karoora","Suuraa","Suuraa kaasi","Suuraa fe’i","Odeeffannoo dabalataa","Saala","Guyyaa dhalootaa (Giriigooriyaan)","Teessoo","Bilbila yeroo balaa","Jecha darbii · qubee fi lakkoofsa 10 ol","Ergi","Olkaa’i","Eegaa jira","Ragga’e · Hin kaffalamne","Kufaa","Raggaasi","Kuffisi","Deebi’i","Maqaa, bilbila yookaan eenyummaa","Miseensi hin jiru","Suuraa fi waraqaa eenyummaa qaamaan mirkaneesseera","Herrega uumi","Guyyoota hafan","Kaffaltii darbe","Kaffaltii itti aanu","Argama","Seenaa kaffaltii","Galmeen hin jiru","Gaaffiin gaheera. Haala isaa ilaaluuf seeni.","Seeni","Odeeffannoo fi suuraa ilaali (4 MB)","Bilbilli galmaa’ee ta’uu mala. Waajjira qunnami.","Damee fi karoora hojii irra jiru barbaachisa.","Irra deebi’i","Hojii irra","Dhaabbate","Hunda","Galmaa’e","Ilaali","Waraqaa eenyummaa qabattee gara waajjiraa deemi.","Agarsiisa · Galmeen cufame","Kan eegaa jiru","Jecha darbii ilaali","Olkaa’ame","Suuraa filadhu","Suuraa fe’i"]
+} as const;

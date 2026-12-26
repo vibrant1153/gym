@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -54,6 +55,7 @@ interface LocalizationShellProps {
   envOk: boolean;
   envIssues: EnvIssueSummary[];
   hasServiceRole: boolean;
+  sessionRole?: "admin" | "customer" | null;
 }
 
 function writePreferencesCookie(prefs: UserPreferences): void {
@@ -68,6 +70,7 @@ export function LocalizationShell({
   envOk,
   envIssues,
   hasServiceRole,
+  sessionRole = null,
 }: LocalizationShellProps) {
   const [prefs, setPrefs] = useState<UserPreferences>(initialPrefs);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -291,6 +294,21 @@ export function LocalizationShell({
               )}
               <span>{prefs.theme === "dark" ? dict.controls.darkMode : dict.controls.lightMode}</span>
             </button>
+
+            <a
+              href={sessionRole === "admin" ? "/admin" : sessionRole === "customer" ? "/portal" : "/login"}
+              className="rounded-lg px-3 py-1.5 text-xs font-bold"
+              style={{
+                backgroundColor: "var(--brand-accent)",
+                color: "var(--brand-accent-fg)",
+              }}
+            >
+              {sessionRole === "admin"
+                ? dict.auth.adminLink
+                : sessionRole === "customer"
+                  ? dict.auth.portalLink
+                  : dict.auth.loginLink}
+            </a>
           </div>
 
           <button
@@ -335,13 +353,28 @@ export function LocalizationShell({
                   {item.label}
                 </a>
               ))}
-              <a
+              <Link prefetch={false}
                 href="/api/health"
                 onClick={() => setMobileMenuOpen(false)}
                 className="rounded-lg px-3 py-2 text-sm font-medium"
                 style={{ backgroundColor: "var(--surface-alt)", color: "var(--brand-accent-text)" }}
               >
                 {dict.system.healthLinkLabel}
+              </Link>
+              <a
+                href={sessionRole === "admin" ? "/admin" : sessionRole === "customer" ? "/portal" : "/login"}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm font-bold"
+                style={{
+                  backgroundColor: "var(--brand-accent)",
+                  color: "var(--brand-accent-fg)",
+                }}
+              >
+                {sessionRole === "admin"
+                  ? dict.auth.adminLink
+                  : sessionRole === "customer"
+                    ? dict.auth.portalLink
+                    : dict.auth.loginLink}
               </a>
             </nav>
           </div>
@@ -1089,7 +1122,7 @@ export function LocalizationShell({
                   {dict.system.actionNeededBadge}
                 </span>
               )}
-              <a
+              <Link prefetch={false}
                 href="/api/health"
                 className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
                 style={{
@@ -1099,7 +1132,7 @@ export function LocalizationShell({
                 }}
               >
                 {dict.system.healthLinkLabel}
-              </a>
+              </Link>
             </div>
           </div>
 

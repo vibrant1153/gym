@@ -1,0 +1,46 @@
+.gym-admin>header>div{max-width:none;padding-inline:clamp(14px,2vw,34px)}
+.gym-admin>header a{min-width:0}
+.gym-admin>header a span:first-child{flex-shrink:0}
+.gym-admin>header a span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.workspace{display:grid;grid-template-columns:clamp(215px,16vw,270px) minmax(0,1fr);min-height:calc(100dvh - 66px)}
+.workspace aside{padding:24px 16px;background:var(--surface);border-right:1px solid var(--border)}
+
+.workspace nav button,.workspace .exit a{display:flex;align-items:center;gap:12px;text-align:left;font-size:var(--type-meta);width:100%;padding:12px 16px;border-radius:var(--control-radius);font-weight:600;margin-bottom:4px;cursor:pointer;transition:background .2s}
+.workspace button{cursor:pointer}
+.workspace nav button:hover,.workspace .exit a:hover{background:var(--surface-alt)}
+.workspace nav button[aria-current=page]{background:color-mix(in srgb,var(--brand-accent) 12%,transparent);color:var(--brand-accent-text)}
+.workspace .exit{margin-top:32px;border-top:1px solid var(--border);padding-top:14px}
+.workspace .exit button{margin:12px}
+.workspace aside select{display:none}
+.workspace main{padding:var(--gutter);min-width:0}
+.workspace h1{font-size:var(--type-page);line-height:var(--leading-page);margin-bottom:calc(3 * var(--unit))}
+.workspace :is(h2,h3){font-size:var(--type-card);line-height:var(--leading-card);font-family:var(--font-barlow-condensed),var(--font-ethiopic),sans-serif;font-weight:700;text-transform:uppercase}
+.workspace nav button,.workspace .exit a,.workspace .primary,.workspace .chip{min-height:44px}
+.workspace nav p{letter-spacing:normal;text-transform:none;margin:24px 16px 8px;font-size:var(--type-meta)}
+.workspace .panel{border:1px solid var(--border);border-radius:var(--card-radius);background:var(--surface);padding:calc(3 * var(--unit));min-width:0}
+.workspace .profile{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
+.workspace .preview-photo{aspect-ratio:2/1;background:url(/images/gym/hero-interior.jpg) center/cover}
+.workspace fieldset,.workspace label,.workspace input{min-width:0;max-width:100%}
+.workspace .owner label:not(.flex){display:block}
+.workspace .owner label,.workspace .owner summary{font-size:var(--type-meta);font-weight:600}
+.workspace .owner input:not([type=color],[type=checkbox],[type=file]){display:block;width:100%;margin-top:7px;border-radius:var(--control-radius);background:var(--surface-alt);border:1px solid var(--border);padding:12px;font-size:var(--type-body);font-weight:400}
+.workspace small,.workspace .hint{display:block;color:var(--muted);font-weight:400;font-size:var(--type-meta);margin-top:6px}
+.workspace .hint{margin-bottom:22px}
+.workspace .primary,.workspace .chip{font-size:var(--type-meta);padding:12px 16px;border-radius:var(--control-radius);font-weight:650}
+.workspace .chip{border:1px solid var(--border)}
+.workspace .primary,.workspace .chip[aria-pressed=true]{background:var(--brand-accent);color:var(--brand-accent-fg)}
+.workspace input:focus-visible,.workspace button:focus-visible{outline:2px solid var(--brand-accent-text);outline-offset:3px}
+@media(max-width:1020px){.workspace .profile{grid-template-columns:1fr}.workspace .preview-photo{max-height:170px}}
+@media(max-width:760px){
+.workspace{display:block}
+.workspace aside{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:12px}
+.workspace nav{display:none}
+.workspace aside select{display:block;max-width:100%;padding:10px;background:var(--surface-alt);border-radius:var(--control-radius);font-weight:600}
+.workspace .exit{display:flex;align-items:center;margin:0;padding:0;border:0;gap:10px}
+.workspace .exit button,.workspace .exit a{margin:0;white-space:nowrap}
+.workspace .exit a{padding:0;font-size:var(--type-meta)}
+.workspace section input[type=file]{width:100%}
+}
+.workspace .owner select,.workspace .owner textarea{display:block;max-width:100%;margin-top:6px;border:1px solid var(--border);border-radius:var(--control-radius);background:var(--surface-alt);padding:10px;font-weight:400}
+.workspace .owner textarea{width:100%}
+.workspace .chip:disabled{opacity:.4;cursor:default}

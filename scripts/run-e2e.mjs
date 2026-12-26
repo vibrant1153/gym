@@ -29,7 +29,10 @@ async function run() {
   if (!process.env.PLAYWRIGHT_BASE_URL) {
     server = spawn(process.execPath, [nextCli, "start", "--port", String(port)], {
       stdio: ["ignore", "pipe", "pipe"],
-      env: process.env,
+      env: {
+        ...process.env,
+        ALLOW_DEV_LAB: "1",
+      },
     });
 
     server.stderr.on("data", (chunk) => {

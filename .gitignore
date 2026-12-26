@@ -27,6 +27,10 @@ yarn-error.log*
 .env.*
 !.env.example
 
+# Runtime-editable media overrides & admin uploads
+/data/site-media.json
+/public/uploads/
+
 # IDE / OS
 .DS_Store
 Thumbs.db

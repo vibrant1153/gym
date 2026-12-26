@@ -8,6 +8,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     ".next/**",
     "out/**",
+    "public/desk/reader.js",
     "build/**",
     "next-env.d.ts",
     "playwright-report/**",

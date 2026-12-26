@@ -1,23 +1,45 @@
+import { GymProvider } from "@/components/GymProvider";
+import { publicGym } from "@/lib/gym-store";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { Anton, Barlow_Condensed, Inter, Noto_Sans_Ethiopic } from "next/font/google";
 import { cookies } from "next/headers";
-import "@fontsource/plus-jakarta-sans/400.css";
-import "@fontsource/plus-jakarta-sans/500.css";
-import "@fontsource/plus-jakarta-sans/600.css";
-import "@fontsource/plus-jakarta-sans/700.css";
-import "@fontsource/noto-sans-ethiopic/400.css";
-import "@fontsource/noto-sans-ethiopic/500.css";
-import "@fontsource/noto-sans-ethiopic/600.css";
-import "@fontsource/noto-sans-ethiopic/700.css";
 import { resolveThemeTokens } from "@/lib/branding/tokens";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { parsePreferencesCookie, PREFERENCES_COOKIE_NAME } from "@/lib/preferences";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  weight: ["600", "700"],
+  subsets: ["latin"],
+  variable: "--font-barlow-condensed",
+  display: "swap",
+});
+
+const notoSansEthiopic = Noto_Sans_Ethiopic({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["ethiopic"],
+  variable: "--font-ethiopic",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Gym Platform — Branding & Ethiopian Localization",
+  title: "Addis Iron Club — Strength, Coaching & Community",
   description:
-    "Black and neon green design tokens, accessible theme switching, and Ethiopian calendar, clock, and tri-lingual localization.",
+    "Athletic fitness training club in Addis Ababa with bilingual English, Amharic, and Afaan Oromoo support.",
 };
 
 export default async function RootLayout({
@@ -27,19 +49,22 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const prefs = parsePreferencesCookie(cookieStore.get(PREFERENCES_COOKIE_NAME)?.value);
-  const tokens = resolveThemeTokens(prefs.theme, prefs.accentColor);
+  const gym=await publicGym();
+  const tokens = resolveThemeTokens(prefs.theme, gym?.color ?? prefs.accentColor);
   const dict = getDictionary(prefs.locale);
 
   return (
     <html
+      data-scroll-behavior="smooth"
       lang={prefs.locale}
       data-theme={prefs.theme}
+      className={`${inter.variable} ${anton.variable} ${barlowCondensed.variable} ${notoSansEthiopic.variable}`}
       style={tokens.cssVariables as CSSProperties}
     >
       <body className="antialiased min-h-screen flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
           style={{
             backgroundColor: "var(--brand-accent)",
             color: "var(--brand-accent-fg)",
@@ -47,7 +72,7 @@ export default async function RootLayout({
         >
           {dict.nav.skipToMain}
         </a>
-        {children}
+        <GymProvider gym={gym}>{children}</GymProvider>
       </body>
     </html>
   );

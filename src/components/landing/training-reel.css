@@ -1,0 +1,64 @@
+.training-reel {
+  --reel-gap:clamp(12px,1.6vw,32px);
+  overflow:clip;
+  margin-top:clamp(32px,5vw,80px);
+  padding-block:12px;
+  user-select:none;
+  cursor:pointer;
+}
+.reel-track,.reel-run {display:flex;width:max-content;align-items:center}
+.reel-track {margin-left:-15vw;animation:reel-travel linear infinite;will-change:transform}
+.reel-run {gap:var(--reel-gap);padding-right:var(--reel-gap)}
+.reel-frame {position:relative;width:clamp(124px,14vw,264px);aspect-ratio:4/5;margin-bottom:4vw;overflow:hidden;background:var(--surface-alt)}
+.reel-frame:nth-child(4n+2){width:clamp(168px,19vw,352px);aspect-ratio:4/5;margin:3vw 0 0}
+.reel-frame:nth-child(4n+3){aspect-ratio:1;margin-bottom:7vw}
+.reel-frame:nth-child(4n){width:clamp(180px,21vw,420px);aspect-ratio:1.2;margin:0}
+.reel-frame img {transition:transform .65s var(--ease-gym)}
+.reel-frame figcaption {position:absolute;inset:auto 0 0;padding:40px 12px 12px;background:linear-gradient(transparent,#000c);font-size:var(--type-meta);font-weight:600;color:white;transform:translateY(100%);transition:transform .4s var(--ease-gym)}
+.reel-frame:hover img {transform:scale(1.09)}
+.reel-frame:hover figcaption {transform:none}
+.training-reel[data-paused=true] .reel-track {animation-play-state:paused}
+@keyframes reel-travel {to{transform:translate3d(-50%,0,0)}}
+.split-photos {display:grid;grid-template-columns:1fr 2.1fr;gap:clamp(8px,1vw,20px);aspect-ratio:1.4;align-items:start}
+.split-panel {position:relative;height:65%;overflow:hidden;background:var(--surface-alt)}
+.split-panel:last-child {height:90%;align-self:end}
+.split-panel img {transition:transform .7s var(--ease-gym)}
+.split-panel:hover img {transform:scale(1.06)}
+.club-sign {overflow:clip;padding-top:16px;line-height:1.12;white-space:nowrap}
+.club-sign svg {width:100%;display:block;fill:currentColor}
+.club-sign text {font-family:var(--font-anton),var(--font-ethiopic),sans-serif}
+html[lang=am] .club-sign text {font-family:var(--font-ethiopic),sans-serif}
+@media(prefers-reduced-motion:no-preference){
+ .site-container:not(.hero-content)>.program-tile {transition:transform .6s var(--ease-gym)}
+ .site-header + main:not(:has(.hero-content))>header {animation:open-panel .68s var(--ease-gym) both}
+ .site-header + main:not(:has(.hero-content)) h1 {animation:lift-title .62s var(--ease-gym) both}
+ .price-card {animation:lift-title .62s var(--ease-gym) backwards}
+ .price-card:nth-child(2){animation-delay:90ms}
+ .price-card:nth-child(3){animation-delay:180ms}
+ .site-header dialog[open]{animation:slide-drawer .36s var(--ease-gym) both}
+ .site-header dialog[open]::backdrop{animation:hero-copy .32s ease both}
+ .hero-layer {transition:opacity .72s var(--ease-gym)}
+ .hero-layer img.hero-zoom-active {animation-name:club-zoom}
+ .hero-layer:not(:has(.hero-zoom-active)) img {transform:scale(1.09)}
+ .hero-stack h1 .hero-line {overflow:clip;overflow-clip-margin:.05em}
+ .hero-stack h1 .hero-line:first-child>span {animation:lift-line .6s var(--ease-gym) both}
+ .hero-stack h1 .hero-highlight {animation:lift-line .6s 80ms var(--ease-gym) both,hero-wipe .6s 80ms var(--ease-gym) both}
+ @supports (animation-timeline:view()){
+  .program-tile>div:first-child,.split-panel img {animation:open-panel linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  .program-tile:nth-child(2)>div:first-child {animation-range:entry 8% entry 85%}
+  .program-tile:nth-child(3)>div:first-child {animation-range:entry 16% entry 95%}
+  .club-sign svg {animation:rise-sign linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .hero-layer {animation:hero-depth linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+ }
+}
+@keyframes club-zoom {from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes lift-line {from{transform:translateY(110%)}to{transform:none}}
+@keyframes rise-sign {from{transform:translateY(52%)}to{transform:none}}
+@keyframes open-panel {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes lift-title {from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slide-drawer {from{transform:translateX(100%)}to{transform:none}}
+@keyframes hero-depth {from{transform:translateY(0)}to{transform:translateY(20%)}}
+@media(prefers-reduced-motion:reduce){
+ .training-reel {display:none}
+ .split-panel:hover img {transform:none}
+}

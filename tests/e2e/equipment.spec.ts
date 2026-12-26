@@ -1,0 +1,24 @@
+import {test,expect} from "@playwright/test";
+test("browse and filter equipment on a separate page",async({page,request})=>{
+ const data=await (await request.get("/api/equipment")).json();
+ expect((await request.get("/api/admin/equipment")).ok()).toBe(false);
+ await page.goto("/");
+ await expect(page.getByTestId("equipment-card")).toHaveCount(0);
+ await page.goto("/equipment");
+ const cards=page.getByTestId("equipment-card");
+ await expect(cards).toHaveCount(data.items.length);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ if(!data.demo)return;
+ expect(data.items).toHaveLength(24);
+ await page.getByLabel("Muscle group").selectOption({label:"Legs"});
+ await expect(cards.filter({hasText:"Treadmill"})).toHaveCount(1);
+ await expect.poll(()=>cards.count()).toBeLessThan(24);
+ await page.getByRole("button",{name:"Clear filters"}).click();
+ await expect(cards).toHaveCount(24);
+ await page.getByRole("searchbox").fill("Treadmill");
+ await expect(cards).toHaveCount(1);
+ await expect.poll(()=>cards.locator("img").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+ await cards.click();
+ await expect(page.getByText("How to use",{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

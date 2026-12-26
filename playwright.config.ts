@@ -28,7 +28,15 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         ...(browserChannel ? { channel: browserChannel } : {}),
-        viewport: { width: 1280, height: 800 },
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+    {
+      name: "chromium-tablet",
+      use: {
+        ...devices["Desktop Chrome"],
+        ...(browserChannel ? { channel: browserChannel } : {}),
+        viewport: { width: 768, height: 1024 },
       },
     },
     {
