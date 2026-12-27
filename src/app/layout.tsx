@@ -1,3 +1,6 @@
+import "./dashboard.css";
+import "@/components/landing/club.css";
+import "@/components/landing/club-pages.css";
 import { GymProvider } from "@/components/GymProvider";
 import { publicGym } from "@/lib/gym-store";
 import type { CSSProperties } from "react";

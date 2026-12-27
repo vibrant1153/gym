@@ -36,18 +36,33 @@ export function AdminWorkspace({calendar,clock,locale,initial,phone,media,logout
  const w=words[locale];
  const [target,jump]=useState<{id:string;renew:boolean}>();
  const go=(n:number)=>{jump(undefined);setPage(n);if(n===2)open(true);window.scrollTo(0,0)};
- const order=[6,4,5,11,10,0,1,2,3,7,8,9];
+ const groups=[
+   {label:{en:"Front desk",am:"መስተንግዶ",om:"Simannaa"}[locale],items:[6,4,5]},
+   {label:{en:"Management",am:"አስተዳደር",om:"Bulchiinsa"}[locale],items:[3,10,11]},
+   {label:w[7],items:[0,1,2,9]},
+   {label:w[6],items:[7,8]}
+ ];
  const icons=[Building2,MapPin,Images,Tags,Users,Wallet,ScanLine,KeyRound,UserRoundCog,Send,ChartColumn,MessageSquare];
  const count=useTransferCount();
  const titles=[...w.slice(0,3),labels[locale][0],memberWords[locale][0],transfers[locale][0],reception[locale][9],...w.slice(3,5),"Telegram",reportWords[locale][0],feedbackWords[locale][0]];
  return <div className="workspace">
  <aside>
- <nav aria-label="Admin">{order.map(i=>{const Icon=icons[i]!;return <div key={i}>
- {i===6&&<p>{{en:"Front desk",am:"መስተንግዶ",om:"Simannaa"}[locale]}</p>}
- {(i===0||i===7)&&<p>{w[i===0?7:6]}</p>}
- <button type="button" aria-current={page===i?"page":undefined} onClick={()=>go(i)}><Icon size={18}/>{titles[i]}{i===5&&count}</button>
- </div>})}</nav>
- <select aria-label="Admin" value={page} onChange={e=>go(Number(e.target.value))}>{order.map(i=><option key={i} value={i}>{titles[i]}{i===5&&count}</option>)}</select>
+ <nav aria-label="Admin">
+   {groups.map(group=><div key={group.label}>
+     <p>{group.label}</p>
+     {group.items.map(i=>{
+       const Icon=icons[i]!;
+       return <button key={i} type="button" aria-current={page===i?"page":undefined} onClick={()=>go(i)}>
+         <Icon aria-hidden size={18}/>{titles[i]}{i===5&&count}
+       </button>;
+     })}
+   </div>)}
+ </nav>
+ <select aria-label="Admin" value={page} onChange={e=>go(Number(e.target.value))}>
+   {groups.map(group=><optgroup key={group.label} label={group.label}>
+     {group.items.map(i=><option key={i} value={i}>{titles[i]}{i===5&&count}</option>)}
+   </optgroup>)}
+ </select>
  <div className="exit"><a href="/" target="_blank" rel="noopener"><ExternalLink size={16}/>{w[5]}</a>{logout}</div>
  </aside>
  <main id="main-content">

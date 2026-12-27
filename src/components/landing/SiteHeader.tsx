@@ -53,12 +53,27 @@ export function SiteHeader({initialPrefs,navigation,preview,role,onPreferences}:
   ["programs",copy.navPrograms],["equipment",equipmentWords[locale][0]!],["plans",planLabels[locale][0]!],
   ["coaching",copy.navCoaching],["hours",copy.navHours]
  ];
- const links=candidates.flatMap(([key,label])=>{
-  const page=key==="equipment"||key==="plans";
-  if(!page&&!navigation.sections.some(s=>s.visible&&s.id===key))return [];
-  return [{href:page?"/"+key:home+"#"+key,label,active:page?path.split("/")[1]===key:(path==="/"&&current===key)||(key==="programs"&&path.startsWith("/programs/"))}];
+ const visible=(id:string)=>navigation.sections.some(section=>section.visible&&section.id===id);
+ const destinations: Record<string,string>={
+   plans:"membership",equipment:"facilities",gallery:"facilities",
+   trainers:"coaching",about:"programs",contact:"contact"
+ };
+ if(gym?.branches.length&&visible("hours"))destinations.location="location";
+ function menuItem(key:string,label:string){
+   const id=destinations[key]??key;
+   const active=path==="/"?current===id:path.split("/")[1]===key;
+   return {href:home+"#"+id,label,active};
+ }
+ const links=candidates.filter(([key])=>key==="plans"||key==="equipment"||visible(key))
+   .map(([key,label])=>menuItem(key,label));
+ const pages=navigation.pages.map(p=>{
+   const label=local(p.texts,locale).title;
+   const id=destinations[p.slug];
+   if(p.slug==="location"&&!id||id==="programs"&&!visible(id)||id==="coaching"&&!visible(id)){
+     return {href:"/"+p.slug+(preview?"?preview=1":""),label,active:path==="/"+p.slug};
+   }
+   return menuItem(p.slug,label);
  });
- const pages=navigation.pages.map(p=>({href:"/"+p.slug+(preview?"?preview=1":""),label:local(p.texts,locale).title,active:path==="/"+p.slug}));
  function update(patch:Partial<UserPreferences>){
   const next={...prefs,...patch};
   setPrefs(next);
@@ -72,7 +87,7 @@ export function SiteHeader({initialPrefs,navigation,preview,role,onPreferences}:
    el.dataset.compact=String(window.scrollY>40);
    if(path!=="/")return;
    const line=Math.max(100,window.innerHeight*.32);
-   const sections=["programs","coaching","hours"].map(id=>document.getElementById(id)).filter(n=>n!==null);
+   const sections=["programs","coaching","facilities","hours","membership","location","faq","announcements","promotions","contact"].map(id=>document.getElementById(id)).filter(n=>n!==null);
    const last=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
    const visible=sections.find(n=>{const rect=n.getBoundingClientRect();return rect.top<=line&&rect.bottom>line});
    activate((last?sections.sort((a,b)=>b.offsetTop-a.offsetTop)[0]:visible)?.id??"");
@@ -90,9 +105,16 @@ export function SiteHeader({initialPrefs,navigation,preview,role,onPreferences}:
   const dark=prefs.theme==="dark",Icon=dark?Moon:Sun;
   return <button className="theme-switch" type="button" data-testid={mobile?"mobile-theme-toggle":"header-theme-toggle"} aria-label={dark?c.lightMode:c.darkMode} title={dark?c.lightMode:c.darkMode} onClick={()=>update({theme:dark?"light":"dark"})}><Icon size={19} aria-hidden/>{mobile&&(dark?c.lightMode:c.darkMode)}</button>;
  };
- const nav=(items:typeof links)=>items.map(item=><Link key={item.href} className="site-link" href={item.href} onClick={close} aria-current={item.active?(item.href.includes("#")?"location":"page"):undefined}>{item.label}</Link>);
+ const nav=(items:typeof links)=>items.map(item=>{
+   const hash=item.href.split("#")[1];
+   const active=item.active?(hash?"location":"page"):undefined;
+   if(path==="/"&&hash){
+     return <a key={item.label} className="site-link" href={"#"+hash} onClick={close} aria-current={active}>{item.label}</a>;
+   }
+   return <Link key={item.label} className="site-link" href={item.href} onClick={close} aria-current={active}>{item.label}</Link>;
+ });
  const accountLink=<Link className="site-account" href={account} aria-current={path===account?"page":undefined} onClick={close}>{accountLabel}</Link>;
- return <header className="site-header" ref={header} data-admin={admin} onKeyDown={e=>{
+ return <header className="site-header" ref={header} data-admin={admin} data-inner={!admin&&path!=="/"} onKeyDown={e=>{
   if(e.key==="Escape"&&panel){(panel==="more"?more:display).current?.focus();setPanel(null)}
  }}>
  <div className="site-container site-bar">

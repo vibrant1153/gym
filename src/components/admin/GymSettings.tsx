@@ -66,10 +66,10 @@ export function GymSettings({initial,locale,page,go,w}:{page:number;go:(n:number
  {(["facebook","instagram","telegram"] as const).map((key,i)=><label className="mt-3" key={key}>{["Facebook","Instagram","Telegram"][i]}<input type="url" placeholder="https://…" value={gym[key]} onChange={e=>patch({[key]:e.target.value})}/></label>)}</details>
  </div>
  <div className="panel self-start"><p className="mb-4 text-sm font-semibold">{w[10]}</p>
- <div className="overflow-hidden rounded-xl bg-black text-white">
+ <div className="overflow-hidden rounded-xl bg-[#082460] text-white">
  <div className="flex gap-3 items-center p-4">
- {gym.logo?<Image src={gym.logo} width={50} height={50} unoptimized alt={t[4]}/>:<span className="rounded p-3 font-bold text-black" style={{background:gym.color}}>{gym.name.slice(0,2).toUpperCase()||"AI"}</span>}
- <div className="min-w-0 break-words"><strong className="font-display text-xl uppercase tracking-wide">{gym.name||"Addis Iron Club"}</strong><p>{gym.phone}</p></div></div>
+ {gym.logo?<Image src={gym.logo} width={50} height={50} unoptimized alt={t[4]}/>:<span className="rounded-xl bg-white p-2 font-semibold text-[#082460]">{gym.name.slice(0,2).toUpperCase()||"AI"}</span>}
+ <div className="min-w-0 break-words"><strong className="text-base font-semibold uppercase">{gym.name||"Addis Iron Club"}</strong><p>{gym.phone}</p></div></div>
  <div className="preview-photo" style={{borderBottom:"5px solid "+gym.color}}/></div></div></div>:
  <div className="panel space-y-5">
  <div className="flex gap-2 flex-wrap">{gym.branches.map((x,i)=><button type="button" key={x.id} aria-pressed={i===index} className="chip" onClick={()=>select(i)}>{x.name||t[5]+" "+(i+1)}</button>)}

@@ -124,10 +124,10 @@ export function Checkout({locale,id,santim,branches,accounts}:{locale:Locale;id:
    location.assign("/portal");
   }catch{say(w[39])}finally{wait(false)}
  }
- return <section className="max-w-xl space-y-5">
+ return <section className="checkout-form space-y-5">
   <form noValidate className="space-y-6" onSubmit={e=>{e.preventDefault();void submit(e.currentTarget)}}>
    <fieldset disabled={busy} className="space-y-5">
-    <div className="flex gap-4">{[true,false].map(b=><button type="button" key={String(b)} aria-pressed={fresh===b} className="border-b-2 border-transparent py-2 font-semibold aria-pressed:border-[var(--brand-accent)]" onClick={()=>{mode(b);say("");flag({});setAlreadyRegistered(false)}}>{t[b?1:6]}</button>)}</div>
+    <div className="checkout-tabs">{[true,false].map(b=><button type="button" key={String(b)} aria-pressed={fresh===b} className="border-b-2 border-transparent py-2 font-semibold aria-pressed:border-[var(--brand-accent)]" onClick={()=>{mode(b);say("");flag({});setAlreadyRegistered(false)}}>{t[b?1:6]}</button>)}</div>
     <div className="space-y-4 rounded-xl border border-[var(--border)] p-4">
      <h2 className="text-lg font-bold">{t[4]}</h2>
      {fresh&&<label className="block">{w[3]}<input className={field} name="name" {...bind("name")} required minLength={2} maxLength={100}/>{hint("name")}</label>}

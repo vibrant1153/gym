@@ -1,0 +1,127 @@
+/* Dashboard chrome follows the club palette, while QR sheets retain print colors. */
+.gym-admin {
+  min-height:100dvh;
+  padding:8px;
+  --desk-gap:clamp(14px,1.6vw,28px);
+}
+.gym-admin .site-header {
+  position:sticky;
+  top:0;
+  background:linear-gradient(115deg,#061f59,#124996);
+  color:white;
+  border:0;
+  border-radius:22px;
+  --nav-height:68px;
+}
+.gym-admin .site-header .site-brand span {
+  font:600 16px/1.2 var(--font-inter),var(--font-ethiopic),sans-serif;
+  letter-spacing:-.04em;
+}
+.gym-admin .site-header .site-mark {background:white;color:#082760;border-radius:10px}
+.gym-admin .site-header .site-mark img {filter:grayscale(1) brightness(1.6)}
+.gym-admin .site-header .site-menu,
+.gym-admin .site-tools>select,
+.gym-admin .site-tools>button,
+.gym-admin .site-tools>.site-popup>button {
+  border:1px solid #ffffff42;
+  border-radius:99px;
+  background:#ffffff12;
+  color:white;
+}
+.gym-admin .site-tools option,.gym-admin .site-pop {background:var(--card);color:var(--ink)}
+.gym-admin .workspace {gap:var(--desk-gap);padding-top:var(--desk-gap);min-height:0}
+.gym-admin .workspace>aside {
+  top:82px;
+  height:fit-content;
+  max-height:calc(100dvh - 94px);
+  border:0;
+  border-radius:24px;
+  padding:14px;
+  scrollbar-width:thin;
+}
+.gym-admin .workspace nav p {font-size:14px;color:var(--muted);margin:18px 14px 6px;font-weight:500}
+.gym-admin .workspace nav>div:first-child p {margin-top:4px}
+.gym-admin .workspace nav button {padding:10px 14px;margin:0;font-weight:500;border-radius:15px}
+.gym-admin .workspace nav svg {flex-shrink:0}
+.gym-admin .workspace nav button[aria-current=page] {background:#103f91;color:white}
+.gym-admin .workspace .exit {margin-top:16px;padding-top:10px}
+.gym-admin .workspace .exit button {margin:0;width:100%;justify-content:center;border-radius:99px}
+.gym-admin .workspace>main {padding:6px var(--desk-gap) 48px 0}
+.gym-admin .workspace :is(h1,h2,h3) {
+  font-family:var(--font-inter),var(--font-ethiopic),sans-serif;
+  font-weight:500;
+  letter-spacing:-.04em;
+  line-height:1.16;
+  text-transform:none;
+  overflow-wrap:anywhere;
+}
+.gym-admin .workspace h1 {font-size:clamp(36px,4vw,68px);font-weight:400;letter-spacing:-.06em}
+.gym-admin .workspace h2 {font-size:clamp(22px,2vw,32px)}
+.gym-admin .workspace h3 {font-size:clamp(18px,1.6vw,24px)}
+.gym-admin .workspace .panel {border:0;border-radius:24px;padding:clamp(16px,2vw,34px)}
+.gym-admin .workspace :is(.primary,.chip,.gym-action) {border-radius:100px;font-weight:500;text-transform:none;letter-spacing:0}
+.gym-admin .workspace :is(.primary,.gym-action,.chip[aria-pressed=true]) {background:var(--ink);color:var(--card)}
+.gym-admin .workspace .owner input:not([type=checkbox],[type=color]) {border-radius:13px}
+.gym-admin .workspace .preview-photo {
+  aspect-ratio:704/245;
+  background:url(/images/gym/row.jpg) center top/cover no-repeat;
+}
+.gym-admin .workspace .preview-photo::after {
+  content:"";
+  display:block;
+  height:100%;
+  background:linear-gradient(transparent 70%,#082460 99%);
+}
+.gym-admin .workspace .panel {background-color:var(--surface)}
+.member-portal .site-header+main .member-heading h1 {font-size:clamp(36px,5vw,64px)}
+@media(max-width:760px) {
+ .member-identity details {order:-1}
+ .member-portal .member-identity details[open] {padding-block:12px}
+ .member-identity fieldset>div:first-child {padding-block:0}
+ .member-portal .member-body .member-identity {gap:14px}
+}
+.gym-admin .workspace summary {cursor:pointer}
+.member-portal .member-heading {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.member-portal .member-heading :is(a,button) {display:inline-flex;align-items:center;min-height:44px;border-radius:99px;font-size:14px}
+.member-portal .site-header+main .member-body {background:transparent;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.member-portal .member-body>div {padding:clamp(18px,2vw,32px);background:var(--surface);border-radius:24px;min-width:0}
+.member-portal .member-body>[data-testid=portal-status-header] {
+  background:linear-gradient(115deg,#062363,#2467bd);
+  color:white;
+  border:0;
+  --muted:#e0edff;
+  --brand-accent-text:white;
+  --surface-alt:#ffffff17;
+  --border:#ffffff70;
+}
+.member-portal .member-body [data-testid=portal-status-header] h2 {font-size:clamp(24px,3vw,40px);font-weight:400}
+.member-portal [data-testid=portal-status-header] strong {font-size:clamp(32px,4vw,60px);letter-spacing:-.055em;font-weight:400;line-height:1.15}
+.member-portal .member-body>.member-identity {display:flex;gap:20px;padding:0;background:transparent;flex-wrap:wrap}
+.member-identity>* {flex:1 1 320px;min-width:0}
+.member-bio {display:grid;grid-template-columns:clamp(72px,10vw,132px) 1fr;align-content:center;align-items:center;gap:20px;padding:clamp(16px,2vw,32px);background:var(--card);border-radius:24px}
+.member-bio img {width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.member-portal .member-bio h3 {font-size:clamp(24px,2.4vw,36px)}
+.member-bio p {font-size:14px;margin-top:6px;color:var(--muted)}
+.member-plan {grid-column:1/-1;border-top:1px solid var(--border);padding-top:18px}
+.member-plan strong {font-size:22px;font-weight:500;letter-spacing:-.04em}
+.member-portal .member-identity details {margin:0}
+.member-identity fieldset {min-width:0}
+.member-identity fieldset>div {margin-inline:auto;justify-content:center}
+.member-identity img[alt=QR] {max-width:224px}
+.member-portal summary {cursor:pointer;min-height:44px;line-height:44px;font-weight:500}
+.member-portal .member-body>div.space-y-4>.grid>div {background:var(--surface-alt);border-radius:16px;padding:16px}
+.member-portal [data-testid=portal-payment-rejected] strong {color:#b62d3a}
+html[data-theme=dark] .member-portal [data-testid=portal-payment-rejected] strong {color:#ff98a1}
+@media(max-width:760px){
+  .gym-admin {padding:5px}
+  .gym-admin .workspace>aside {padding:12px;max-height:none;position:static}
+  .gym-admin .workspace aside select {width:100%;border:1px solid var(--border)}
+  .gym-admin .workspace .exit {width:100%;margin:0;padding:0;justify-content:space-between}
+  .gym-admin .workspace .exit :is(a,button) {width:auto;white-space:normal}
+  .gym-admin .workspace>main {padding:22px 6px 48px}
+  .member-portal [data-testid=portal-status-header] .text-right {text-align:start}
+}
+html[lang=am] :is(.gym-admin,.member-portal) :is(h1,h2,h3,strong) {letter-spacing:0;line-height:1.4}
+@media(prefers-reduced-motion:no-preference){
+ .gym-admin .workspace>main>h1 {animation:club-enter .25s ease-out}
+}

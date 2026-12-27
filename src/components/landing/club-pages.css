@@ -1,0 +1,128 @@
+/* Shared club colors for public pages, members and staff. */
+body:has(.site-header[data-inner=true]), .gym-admin, .club .site-drawer {
+  --paper:#efeff2;
+  --card:#fff;
+  --ink:#0b0b0e;
+  --faint:#60616b;
+  --curve:clamp(18px,3vw,52px);
+  --bg:var(--paper);
+  --fg:var(--ink);
+  --surface:var(--card);
+  --surface-alt:#f4f5f9;
+  --border:#dcdde4;
+  --muted:var(--faint);
+  --brand-accent:#1355af;
+  --brand-accent-text:#114c9e;
+  --brand-accent-fg:white;
+  --card-radius:24px;
+  --control-radius:12px;
+  background:var(--paper);
+  color:var(--ink);
+}
+html[data-theme=dark] :is(body:has(.site-header[data-inner=true]), .gym-admin,.club .site-drawer) {
+  --paper:#16171c;
+  --card:#22242a;
+  --ink:#fafaff;
+  --faint:#c2c5cc;
+  --surface-alt:#30323b;
+  --border:#424550;
+  --brand-accent:#98c6ff;
+  --brand-accent-text:#a5cdff;
+  --brand-accent-fg:#071935;
+}
+.site-header[data-inner=true] {
+  margin:clamp(5px,.6vw,12px);
+  background:linear-gradient(110deg,#061f59,#114797);
+  color:white;
+  border:0;
+  border-radius:22px;
+  position:relative;
+}
+.site-header[data-inner=true] .site-bar {width:96%;padding:0;max-width:none}
+.site-header[data-inner=true] .site-brand span {
+  font:600 clamp(14px,1.35vw,24px)/1.2 var(--font-inter),var(--font-ethiopic),sans-serif;
+  letter-spacing:-.04em;
+  text-transform:uppercase;
+}
+.site-header[data-inner=true] .site-mark {background:white;color:#061f59;width:30px;height:30px;filter:grayscale(1) brightness(1.6)}
+.site-header[data-inner=true] .site-bar :is(.site-tools,.site-account,.site-popup) {display:none}
+.site-header[data-inner=true] .site-bar .site-menu {display:flex;border-radius:50%;background:#fff2;border:1px solid #fff4}
+.site-header[data-inner=true] .site-bar .site-join {border-radius:99px;background:white;color:#12141c;text-transform:none;letter-spacing:0;font-weight:600}
+.site-header[data-inner=true] .wide-nav {margin:auto;gap:1.7vw;font-weight:500;font-size:clamp(12px,1.05vw,18px)}
+.site-header[data-inner=true] .wide-nav .site-link {color:white}
+.site-header[data-inner=true] .wide-nav .site-link::after {background:white}
+@media(min-width:820px){
+ .site-header[data-inner=true] .site-bar .wide-nav {display:flex}
+ .site-header[data-inner=true] .site-brand {margin-right:0}
+}
+.site-header[data-admin=false] dialog {border-radius:26px 0 0 26px;border:none}
+.site-header[data-admin=false] .site-drawer {padding:20px;gap:10px;background:var(--surface);color:var(--fg)}
+.site-header[data-admin=false] .site-drawer>div:first-child {font-size:1.4rem;letter-spacing:-.04em}
+.site-header[data-admin=false] .site-drawer nav {gap:1px}
+.site-header[data-admin=false] .site-drawer nav a {padding-inline:14px;font-weight:500;border-radius:16px}
+.site-header[data-admin=false] .site-drawer nav a::after {display:none}
+.site-header[data-admin=false] .site-drawer nav a:is(:hover,[aria-current]) {background:var(--surface-alt);color:var(--brand-accent-text)}
+.site-header[data-admin=false] .site-drawer .site-account {background:#0b2865;color:white;border:none;border-radius:99px}
+.club main section[id],.club footer[id] {scroll-margin-top:16px}
+.club-detail {display:inline-flex;align-items:center;min-height:44px;margin-inline-end:1em}
+.club-tour .club-detail {margin-left:1em}
+.club-coaches .club-detail {position:absolute;bottom:2%;left:4%}
+.club-updates section {display:grid;grid-template-columns:1fr 2fr;align-items:start}
+.club-updates a {font-size:clamp(20px,2vw,38px);letter-spacing:-.04em}
+.club-updates summary {cursor:pointer;padding:.75em 0}
+.club-updates p {white-space:pre-line}
+@media(prefers-reduced-motion:no-preference){
+ html:has(.club) {scroll-behavior:smooth}
+ .site-header[data-inner=true]+main {animation:club-enter .35s ease-out}
+ @keyframes club-enter {from{opacity:.4;transform:translateY(8px)}}
+}
+.site-header[data-inner=true]+main {
+  --section-space:clamp(28px,4vw,68px);
+  --font-anton:var(--font-inter);
+  --font-barlow-condensed:var(--font-inter);
+}
+.site-header[data-inner=true]+main :is(h1,h2,h3,.font-display,.font-condensed) {
+  font-family:var(--font-inter),var(--font-ethiopic),sans-serif;
+  text-transform:none;
+  font-weight:500;
+  line-height:1.12;
+  letter-spacing:-.045em;
+}
+.site-header[data-inner=true]+main h1 {font-size:clamp(36px,5.5vw,84px);letter-spacing:-.065em;font-weight:400;overflow-wrap:anywhere}
+.site-header[data-inner=true]+main :is(article h2,[data-testid=equipment-card] h2,fieldset h2) {font-size:clamp(22px,2vw,34px)}
+.site-header[data-inner=true]+main :is(.gym-action,button[type=submit]) {background:var(--ink);color:var(--card);border-radius:100px;letter-spacing:0;text-transform:none;font-weight:500}
+.site-header[data-inner=true]+main :is(input:not([type=checkbox],[type=radio]),textarea,select) {
+  min-height:46px;max-width:100%;border-radius:13px;background:var(--surface-alt);color:var(--ink);
+}
+.site-header[data-inner=true]+main :is(input,select,textarea):focus-visible {outline:2px solid var(--brand-accent-text);outline-offset:2px}
+.site-header[data-inner=true]+main :is(section.isolate,div.shadow-2xl,iframe) {border-radius:var(--curve);overflow:hidden;box-shadow:none}
+.site-header[data-inner=true]+main section.isolate {margin-top:2vw;background:#072869}
+.site-header[data-inner=true]+main section.isolate>.absolute {background:linear-gradient(100deg,#062363ee,#1245a044)}
+.site-header[data-inner=true]+main :is(article.group,details,[data-testid=equipment-card],section.rounded-xl,section.rounded-2xl,.plan-summary) {
+  background:var(--card);padding:clamp(16px,2vw,32px);border:0;border-radius:var(--card-radius);
+}
+.site-header[data-inner=true]+main :is(article.group img,[data-testid=equipment-card]>div:first-child) {border-radius:16px}
+.site-header[data-inner=true]+main [data-testid=equipment-card] {height:100%;padding:16px}
+.site-header[data-inner=true]+main .club-prices h3 {font-size:clamp(28px,4vw,76px);font-weight:400;letter-spacing:-.065em}
+.site-header[data-inner=true]+main .club-prices {margin-bottom:42px}
+.club-checkout {padding-block:clamp(20px,3vw,48px)}
+.club-checkout>a {font-size:15px;color:var(--muted)}
+.club-checkout fieldset {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;min-width:0}
+.club-checkout fieldset>* {margin:0;min-width:0;grid-column:1/-1}
+.club-checkout fieldset>div.rounded-xl {grid-column:auto;padding:clamp(20px,3vw,42px);background:var(--card);border:0;border-radius:var(--curve);overflow-wrap:anywhere}
+.club-checkout .checkout-tabs {display:flex;border-radius:99px;background:var(--card);width:fit-content;padding:5px}
+.club-checkout .checkout-tabs button {flex:1 1 auto;border:0;border-radius:99px;min-height:44px;padding:10px 20px;font-size:14px;font-weight:500}
+.club-checkout .checkout-tabs button[aria-pressed=true] {background:var(--ink);color:var(--card)}
+.club-checkout label {font-size:14px}
+.club-checkout label:has(input[type=radio]:checked) {border-color:var(--brand-accent-text);background:var(--surface-alt)}
+.club-checkout fieldset>.gym-action {justify-self:end;min-width:min(100%,280px);padding:14px 24px}
+.club-checkout input::file-selector-button {margin-right:12px;border-radius:99px;background:var(--card);padding:6px 14px;cursor:pointer}
+@media(max-width:800px){
+ .club-checkout fieldset,.club-updates section {grid-template-columns:minmax(0,1fr)}
+ .club-checkout .checkout-tabs button {padding:8px 12px}
+ .club-checkout fieldset>.gym-action {width:100%}
+ .club-coaches .club-detail {position:static}
+ .site-header[data-inner=true] .site-brand {gap:5px}
+ .site-header[data-inner=true] .site-join {font-size:12px}
+}
+html[lang=am] .site-header[data-inner=true]+main :is(h1,h2,h3) {line-height:1.4;letter-spacing:0}
