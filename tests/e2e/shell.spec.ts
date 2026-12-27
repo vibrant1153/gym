@@ -15,7 +15,7 @@ test.describe("Gym Landing Preview & Preserved Dev Lab", () => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
 
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByTestId("hero-slide-title")).toBeVisible();
 
@@ -85,7 +85,7 @@ test.describe("Gym Landing Preview & Preserved Dev Lab", () => {
 
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("lang", "am");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(page.getByTestId("native-review-badge")).toBeVisible();
     const overflowAm = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

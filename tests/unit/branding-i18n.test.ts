@@ -52,9 +52,10 @@ describe("Translations & preference persistence", () => {
   });
 
   it("round-trips serialized preferences and falls back safely on malformed input", () => {
+    expect(DEFAULT_PREFERENCES.theme).toBe("light");
     const custom = {
       locale: "om" as const,
-      theme: "light" as const,
+      theme: "dark" as const,
       calendar: "ethiopian" as const,
       clock: "ethiopian" as const,
       accentColor: "#06b6d4",

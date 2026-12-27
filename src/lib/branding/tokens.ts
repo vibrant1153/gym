@@ -13,7 +13,7 @@ export interface BrandPreset {
 }
 
 export const DEFAULT_ACCENT_HEX = "#39ff14";
-export const DEFAULT_THEME_MODE: ThemeMode = "dark";
+export const DEFAULT_THEME_MODE: ThemeMode = "light";
 
 export const BRAND_PRESETS: readonly BrandPreset[] = [
   { id: "neon-green", labelKey: "neonGreen", hex: "#39ff14" },
