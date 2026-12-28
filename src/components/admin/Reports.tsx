@@ -14,12 +14,12 @@ const percent=(v:number|null)=>v===null?"—":v.toFixed(1)+"%";
 function Table({rows}:{rows:Rows}){
  return <div className="overflow-x-auto"><table className="w-full text-left tabular-nums">{rows.map((row,i)=><tbody key={i}><tr className="border-b border-[var(--border)]">{row.map((cell,j)=><td key={j} className={"py-3 pr-4 "+(j?"text-right":"")}>{cell}</td>)}</tr></tbody>)}</table></div>
 }
-export function Reports({locale,calendar,clock}:{locale:keyof typeof reportWords;calendar?:string;clock?:string}){
+export function Reports({locale,calendar,clock,initialTab=0}:{initialTab?:number;locale:keyof typeof reportWords;calendar?:string;clock?:string}){
  const w=reportWords[locale] as Record<number,string>&string[];
  const label=(i:number)=>w[i]!;
  const today=getAddisCanonicalDate();
  const [query,filter]=useState({from:today.slice(0,7)+"-01",to:String(today),period:"day",branch:"",ethiopian:String(calendar==="ethiopian")});
- const [data,set]=useState<Data>(),[error,fail]=useState(""),[saving,save]=useState(false),[add,show]=useState(""),[version,refresh]=useState(0),[tab,select]=useState(0);
+ const [data,set]=useState<Data>(),[error,fail]=useState(""),[saving,save]=useState(false),[add,show]=useState(""),[version,refresh]=useState(0),[tab,select]=useState(initialTab);
  const params=new URLSearchParams(query).toString();
  useEffect(()=>{
  const controller=new AbortController();

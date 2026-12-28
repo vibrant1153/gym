@@ -12,6 +12,29 @@ am:["ንቁ","ሊያበቃ ነው","አብቅቷል","ክፍያ በመጠባበ�
 om:["Hojii irra","Xumuramuuf","Yeroon darbe","Kaffaltii eega","Dhaabbate","Cufame","Damee biraa","Daangaa guyyaa","Sa’aatii ala","Simannaa","Kaameraa bani","Kaameraa cufi","QR dubbisi","Ilaali","Kaardii dogoggoraa","Kaameraan hin jiru. Koodii galchi.","Seensa mirkaneessi","Dhoorki","Galmee ilaali","Haaromsi","Seene","Dhoorkame","Seensa darbe","Har’a","Damee kana","Haftee","Sagalee","Suuraa mirkaneessi","Dabarsa eega","Irra deebi’i","Daawwannaa hafan","Dameen hin jiru","Sagalee hin qabu","Irra deebi’i"]
 };
 type Result=ReturnType<typeof assess>&{id:string;name:string;photo:string;code:string;pending:boolean};
+function Manual({locale,scan}:{locale:Locale;scan:(token:string)=>void}){
+ const [rows,set]=useState<import("@/lib/members").Member[]>(),[q,search]=useState(""),[error,fail]=useState(""),[busy,wait]=useState(false);
+ const w=words[locale];
+ async function lookup(id?:string){
+ wait(true);fail("");
+ try{
+ const res=id?await fetch("/api/cards",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,action:"get"})}):await fetch("/api/members");
+ if(!res.ok)throw Error();
+ const data=await res.json();
+ if(!id)set(data.rows);
+ else if(data.token)scan(data.token);
+ else fail(reception[locale][14]!);
+ }catch{fail(w[39])}finally{wait(false)}
+ }
+ const found=rows?.filter(m=>[m.full_name,m.phone_e164,"0"+m.phone_e164.slice(4),m.member_code].some(x=>x.toLowerCase().includes(q.trim().toLowerCase()))).slice(0,8);
+ return <details onToggle={e=>{if(e.currentTarget.open&&!rows)void lookup()}}>
+ <summary className="chip cursor-pointer">{{en:"Manual check-in",am:"በእጅ መመዝገብ",om:"Galmee harkaa"}[locale]}</summary>
+ <input className="chip w-full" type="search" placeholder={w[24]} aria-label={w[24]} value={q} onChange={e=>search(e.target.value)}/>
+ {error&&<p role="alert">{error}</p>}
+ {q.trim()&&found?.map(m=><button className="ops-row" disabled={busy} key={m.id} onClick={()=>lookup(m.id)}>{m.full_name} · {m.member_code}</button>)}
+ {q.trim()&&found?.length===0&&<p>{w[25]}</p>}
+ </details>
+}
 export function Reception({locale,open}:{locale:Locale;open:(id:string,renew:boolean)=>void}){
  const branches=useGym()?.branches??[],t=reception[locale],w=words[locale];
  const [branch,select]=useState(branches[0]?.id??""),[r,set]=useState<Result>(),[busy,wait]=useState(false),[msg,say]=useState(0),[camera,show]=useState(false),[sound,enable]=useState(false);
@@ -72,6 +95,7 @@ export function Reception({locale,open}:{locale:Locale;open:(id:string,renew:boo
  {demo&&<div className="space-y-2"><b>Demo · Bole</b>{!r&&<div className="flex flex-wrap gap-2">{["ACTIVE","SOON","EXPIRED","PENDING","SUSPENDED","INVALID"].map((token,i)=><button key={token} className="chip" onClick={()=>act("scan",token)}>{t[i===5?14:i]}</button>)}</div>}</div>}
  <div className="flex flex-wrap gap-3"><select hidden={demo} className="chip bg-[var(--surface)]" aria-label={w[5]} disabled={busy||!!r||camera} value={branch} onChange={e=>select(e.target.value)}>{branches.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select>
  <button className="chip" disabled={camera} aria-pressed={sound} onClick={()=>{if(!sound)void audio.current?.play().catch(()=>enable(false));enable(!sound)}}>{sound?t[26]:t[32]}</button></div>
+ {!demo&&!r&&!busy&&!camera&&<Manual locale={locale} scan={token=>act("scan",token)}/>}
  {!r&&<form className="flex flex-wrap gap-3" onSubmit={e=>{e.preventDefault();void act("scan",field.current?.value)}}>
  <input autoFocus ref={field} required type="password" autoComplete="off" maxLength={80} placeholder={t[12]} aria-label={t[12]} className="flex-1 basis-56 rounded-lg border border-[var(--border)] p-3" disabled={busy}/>
  <button className="primary" disabled={busy}>{t[13]}</button><button type="button" disabled={busy} className="chip" onClick={camera?stop:start}>{camera?t[11]:t[10]}</button></form>}

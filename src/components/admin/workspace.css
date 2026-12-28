@@ -44,3 +44,45 @@
 .workspace .owner select,.workspace .owner textarea{display:block;max-width:100%;margin-top:6px;border:1px solid var(--border);border-radius:var(--control-radius);background:var(--surface-alt);padding:10px;font-weight:400}
 .workspace .owner textarea{width:100%}
 .workspace .chip:disabled{opacity:.4;cursor:default}
+
+.workspace .ops-menu,.ops-dock{display:none}
+.ops-actions,.ops-actions button,.workspace .ops-menu{align-items:center;gap:8px}
+.ops-actions{display:flex;flex-wrap:wrap;margin:16px 0}
+.ops-actions button{display:flex;justify-content:center;min-height:48px}
+.ops-actions :is(input,select){min-width:0;max-width:100%;min-height:46px;padding:10px;border:1px solid var(--border);background:var(--surface-alt);border-radius:14px}
+.ops-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}
+.ops-grid button{position:relative;text-align:left;border-radius:24px;background:var(--surface);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;border:1px solid var(--border);overflow-wrap:anywhere}
+.ops-grid button:hover,.ops-row:hover{background:var(--surface-alt)}
+.ops-grid button:first-child{background:linear-gradient(120deg,#07265e,#174fa7);color:white}
+.ops-grid strong{font-size:clamp(24px,2vw,38px);letter-spacing:-.04em;font-weight:500;font-variant-numeric:tabular-nums}
+.ops-grid svg{position:absolute;right:12px;bottom:12px;width:17px;opacity:.6}
+.ops-grid button:last-child svg{display:none}
+.ops-row{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:14px 0;gap:6px;border-top:1px solid var(--border);text-align:left;overflow-wrap:anywhere}
+.ops-drawer{margin:0 auto 0 0;height:100dvh;max-height:100dvh;width:min(325px,90vw);background:var(--surface);color:inherit;padding:16px;border-radius:0 22px 22px 0}
+.ops-drawer::backdrop{background:#03143188}
+.workspace .ops-drawer nav{display:block}
+body:has(.ops-drawer[open]){overflow:hidden}
+@media(max-width:760px){
+.gym-admin .workspace>main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.workspace .ops-menu{display:flex}
+.gym-admin .workspace>aside{gap:6px;padding:8px}
+.workspace .exit{flex-wrap:wrap}
+.workspace .exit button{width:auto!important}
+.ops-dock{position:fixed;bottom:0;left:0;right:0;z-index:35;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--border);box-shadow:0 -6px 24px #0a255710}
+.ops-dock button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:58px;border-radius:16px;font-size:14px;overflow-wrap:anywhere}
+.ops-dock [aria-current]{background:#103f91;color:white}
+.ops-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ops-grid button{border-radius:19px;padding:14px;font-size:14px;gap:12px}
+.ops-actions>*{flex:1 1 auto}
+.workspace button{min-height:44px}
+}
+@media print{.ops-dock,.workspace .ops-menu{display:none}}
+
+@media(max-width:760px){
+ .gym-admin .workspace>aside .exit{width:auto;flex:1;justify-content:flex-end}
+ .gym-admin .workspace>aside .exit a{font-size:14px}
+ .gym-admin .workspace>main#main-content{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+ .gym-admin .workspace .ops-grid button{border-radius:18px;gap:4px;padding:10px 12px}
+ html:has(.ops-dock){scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom));scroll-behavior:auto}
+ .gym-admin .workspace .ops-grid strong{font-size:22px}
+}

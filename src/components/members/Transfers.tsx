@@ -40,9 +40,9 @@ function Preview({id,locale}:{id:string;locale:Locale}){
   {error&&words[locale][39]}
   {images&&<div className="my-2 flex flex-wrap gap-3">{images.map((src,i)=><button key={i} type="button" onClick={()=>setExpanded(x=>!x)} className="block text-left"><Image src={src} alt={labels[locale][21]} width={320} height={320} unoptimized className={(expanded?"max-h-[75vh] max-w-full":"max-h-52 max-w-[220px]")+" h-auto w-auto rounded-lg border border-[var(--border)] object-contain"}/></button>)}</div>}</div>;
 }
-export function Transfers({locale,home,selected,id,currentPass,defaultCollapsed=false}:{locale:Locale;home?:string;selected?:string;id?:string;currentPass?:CurrentPass;defaultCollapsed?:boolean}){
+export function Transfers({locale,home,selected,id,currentPass,defaultCollapsed=false,initialTab=17}:{initialTab?:number;locale:Locale;home?:string;selected?:string;id?:string;currentPass?:CurrentPass;defaultCollapsed?:boolean}){
  const t=labels[locale],w=words[locale],admin=!home,router=useRouter();
- const [data,set]=useState<Data>(),[msg,say]=useState(""),[tab,change]=useState(admin?17:defaultCollapsed?26:12),[busy,wait]=useState(false);
+ const [data,set]=useState<Data>(),[msg,say]=useState(""),[tab,change]=useState(admin?initialTab:defaultCollapsed?26:12),[busy,wait]=useState(false);
  const [formOpen,setFormOpen]=useState(!defaultCollapsed);
  const [edit,editAccount]=useState<Partial<Account>>(),[old,correct]=useState<Entry>(),[plan,choose]=useState(selected??""),[branch,select]=useState(home??"");
  const [revision,reset]=useState(0);
@@ -125,7 +125,7 @@ export function Transfers({locale,home,selected,id,currentPass,defaultCollapsed=
   am:"በመጠባበቅ ላይ ያለውን ደረሰኝ በመቀየር ላይ — ድጋሚ ክፍያ አይፈጠርም።",
   om:"Nagahee eegaa jiru jijjiiraa jirta — kaffaltiin lammataa hin uumamu.",
  }[locale];
- const shown=rows.filter(p=>!admin||(tab===17)===(!p.receipt&&p.decision?.approve!==false));
+ const shown=rows.filter(p=>!admin||(tab===19?p.decision?.approve===false:(tab===17)===(!p.receipt&&p.decision?.approve!==false)));
  const chosenPlan=available.find(p=>p.id===plan);
  const renewalPreview=(()=>{
   if(admin||!currentPass?.active||!chosenPlan||locked)return null;
@@ -154,7 +154,7 @@ export function Transfers({locale,home,selected,id,currentPass,defaultCollapsed=
    nextVisits:(added:number,total:number)=>`Erga ragga’een booda: daawwannaa ${added} dabala (walitti ${total}).`,
   },
  }[locale];
- const tabButtons=admin?[17,26,1]:pendingProof&&!old?[26]:[12,26];
+ const tabButtons=admin?[17,19,26,1]:pendingProof&&!old?[26]:[12,26];
  return <section id={id} className="panel max-w-4xl space-y-4 wrap-anywhere">
  <div className="flex flex-wrap items-center gap-2">{tabButtons.map(i=><button key={i} disabled={busy} className={i===tab&&((i!==12)||showForm)?primary:button} onClick={()=>{if(i===12)setFormOpen(true);change(i);say("");if(i!==12)correct(undefined);editAccount(undefined)}}>{t[i]}</button>)}
   {!admin&&showForm&&<button type="button" className={button} onClick={()=>{setFormOpen(false);correct(undefined);if(window.location.hash)window.history.replaceState(null,"",window.location.pathname+window.location.search)}}>{hideLabel}</button>}
@@ -194,7 +194,7 @@ export function Transfers({locale,home,selected,id,currentPass,defaultCollapsed=
  <label className="block">{t[15]}<input type="file" className={field} name="images" required multiple accept={accept}/></label>
  <div className="flex flex-wrap gap-3"><button className={primary}>{t[16]}</button>{(old||defaultCollapsed)&&<button type="button" className={button} onClick={()=>{correct(undefined);if(defaultCollapsed){setFormOpen(false);change(26)}}}>{t[35]}</button>}</div></>:<p>{t[32]}</p>)}
  </fieldset></form>}
- {(tab===17||tab===26)&&(!shown.length?<p>{t[27]}</p>:shown.map(p=><article key={p.id} className="space-y-2 rounded-xl border border-[var(--border)] p-4">
+ {(tab===17||tab===26||tab===19)&&(!shown.length?<p>{t[27]}</p>:shown.map(p=><article key={p.id} className="space-y-2 rounded-xl border border-[var(--border)] p-4">
  <strong>{p.name} · {p.code} · {p.terms.santim/100} ETB</strong>
  <p>{p.terms.name} · {p.location} · {p.submitted.slice(0,10)}</p>
  <p>{p.provider} · {p.number} · {p.reference}</p>
