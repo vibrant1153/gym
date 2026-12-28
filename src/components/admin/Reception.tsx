@@ -40,13 +40,16 @@ export function Reception({locale,open}:{locale:Locale;open:(id:string,renew:boo
  const [branch,select]=useState(branches[0]?.id??""),[r,set]=useState<Result>(),[busy,wait]=useState(false),[msg,say]=useState(0),[camera,show]=useState(false),[sound,enable]=useState(false);
  const [demoCount,count]=useState(0),[demoLast,stamp]=useState<string>();
  const demo=process.env.NODE_ENV==="development"&&!branch;
+ const fromCamera=useRef(false);
  const video=useRef<HTMLVideoElement>(null),audio=useRef<HTMLAudioElement>(null),field=useRef<HTMLInputElement>(null),gen=useRef(0),lock=useRef(false),scan=useRef({request:"",token:""});
  function stop(){gen.current++;(video.current?.srcObject as MediaStream|null)?.getTracks().forEach(x=>x.stop());show(false)}
  useEffect(()=>{const v=video.current,session=gen;return ()=>{session.current++;(v?.srcObject as MediaStream|null)?.getTracks().forEach(x=>x.stop())}},[]);
  function warn(){if(sound&&audio.current){audio.current.currentTime=0;void audio.current.play().catch(()=>enable(false))}}
- async function act(action:string,token=""){
+ async function act(action:string,token="",byCamera=false){
  if(lock.current)return;
+ if(action==="scan")fromCamera.current=byCamera;
  if(demo){
+ if(action==="scan")scan.current.token=token.trim();
  stop();
  if(action==="scan"){
  const state=["ACTIVE","SOON","EXPIRED","PENDING","SUSPENDED"].indexOf(token.trim().toUpperCase());
@@ -68,9 +71,18 @@ export function Reception({locale,open}:{locale:Locale;open:(id:string,renew:boo
  if(!res.ok){set(undefined);say(res.status===404?14:res.status===409?29:33);warn();return}
  if(action==="scan"){const x=await res.json();set(x);if(!x.allowed)warn()}
  else{set(undefined);say(action==="confirm"?20:21)}
- }catch{say(33);warn()}finally{lock.current=false;wait(false);if(field.current)field.current.value="";requestAnimationFrame(()=>field.current?.focus())}
+ }catch{say(33);warn()}finally{lock.current=false;wait(false);if(field.current)field.current.value="";if(!fromCamera.current)requestAnimationFrame(()=>field.current?.focus())}
  }
- async function start(){
+ function nextMember(){
+ if(lock.current)return;
+ const previous=scan.current.token;
+ scan.current={token:"",request:""};
+ set(undefined);say(0);
+ if(fromCamera.current)void start(previous);
+ else requestAnimationFrame(()=>field.current?.focus({preventScroll:true}));
+ requestAnimationFrame(()=>video.current?.closest("section")?.scrollIntoView({block:"start"}));
+ }
+ async function start(previous=""){
  const n=++gen.current;show(true);say(0);
  try{
  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}}});
@@ -81,7 +93,8 @@ export function Reception({locale,open}:{locale:Locale;open:(id:string,renew:boo
  if(n!==gen.current)return;
  if(v.readyState>=2&&v.videoWidth){c.width=Math.min(800,v.videoWidth);c.height=Math.round(c.width*v.videoHeight/v.videoWidth);ctx.drawImage(v,0,0,c.width,c.height);
  const qr=decode(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height);
- if(qr){void act("scan",qr.data);return}}
+ if(!qr)previous="";
+ if(qr&&qr.data.trim()!==previous){void act("scan",qr.data,true);return}}
  setTimeout(frame,220);
  }
  frame();
@@ -89,7 +102,7 @@ export function Reception({locale,open}:{locale:Locale;open:(id:string,renew:boo
  }
  if(!branch&&!demo)return <p>{t[31]}</p>;
  const date=(s?:string)=>s?dates(s):"—";
- return <section className="panel space-y-4">
+ return <section className="panel space-y-4 scroll-mt-24">
  {!demo&&<a className="chip inline-block" href={"/desk/index.html?branch="+branch+"&lang="+locale}>{({en:"Offline reception",am:"ከመስመር ውጭ መቀበያ",om:"Simannaa interneetii malee"})[locale]}</a>}
  <audio ref={audio} src="/alert.wav" preload="auto"/>
  {demo&&<div className="space-y-2"><b>Demo · Bole</b>{!r&&<div className="flex flex-wrap gap-2">{["ACTIVE","SOON","EXPIRED","PENDING","SUSPENDED","INVALID"].map((token,i)=><button key={token} className="chip" onClick={()=>act("scan",token)}>{t[i===5?14:i]}</button>)}</div>}</div>}
@@ -97,10 +110,11 @@ export function Reception({locale,open}:{locale:Locale;open:(id:string,renew:boo
  <button className="chip" disabled={camera} aria-pressed={sound} onClick={()=>{if(!sound)void audio.current?.play().catch(()=>enable(false));enable(!sound)}}>{sound?t[26]:t[32]}</button></div>
  {!demo&&!r&&!busy&&!camera&&<Manual locale={locale} scan={token=>act("scan",token)}/>}
  {!r&&<form className="flex flex-wrap gap-3" onSubmit={e=>{e.preventDefault();void act("scan",field.current?.value)}}>
- <input autoFocus ref={field} required type="password" autoComplete="off" maxLength={80} placeholder={t[12]} aria-label={t[12]} className="flex-1 basis-56 rounded-lg border border-[var(--border)] p-3" disabled={busy}/>
- <button className="primary" disabled={busy}>{t[13]}</button><button type="button" disabled={busy} className="chip" onClick={camera?stop:start}>{camera?t[11]:t[10]}</button></form>}
+ <input autoFocus={!camera&&!fromCamera.current} ref={field} required type="password" autoComplete="off" maxLength={80} placeholder={t[12]} aria-label={t[12]} className="flex-1 basis-56 rounded-lg border border-[var(--border)] p-3" disabled={busy}/>
+ <button className="primary" disabled={busy}>{t[13]}</button><button type="button" disabled={busy} className="chip" onClick={camera?stop:()=>start()}>{camera?t[11]:t[10]}</button></form>}
  <video ref={video} muted playsInline hidden={!camera} className="max-h-80 w-full"/>
  {busy&&<p>…</p>}{msg>0&&<p role="alert" className={"rounded-lg p-4 text-lg font-bold text-white "+(msg===20?"bg-green-800":"bg-red-800")}>{t[msg]}</p>}
+ {(r||msg===20||msg===21)&&<button type="button" className="primary w-full min-h-12" disabled={busy} onClick={nextMember}>{{en:"Scan next member",am:"ቀጣዩን አባል ይቃኙ",om:"Miseensa itti aanu Iskaanii godhi"}[locale]} →</button>}
  {r&&<div className="grid gap-6 lg:grid-cols-[35%_1fr]"><Image unoptimized src={r.photo} width={480} height={600} alt={r.name} className="max-h-[50vh] w-full rounded-xl object-contain"/>
  <div className="min-w-0 space-y-4 wrap-anywhere">
  <h2 className="text-2xl font-bold">{r.name} · {r.code}</h2>
